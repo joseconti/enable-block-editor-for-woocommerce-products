@@ -1,0 +1,39 @@
+# Keep development-only files OUT of the distribution ZIP (git archive / build).
+# Everything below is export-ignored so the shipped plugin contains only runtime files.
+
+/.gitattributes      export-ignore
+/.gitignore          export-ignore
+/.editorconfig       export-ignore
+
+# Tooling / config
+/.wp-env.json        export-ignore
+/.wp-env.override.json export-ignore
+/package.json        export-ignore
+/package-lock.json   export-ignore
+/composer.json       export-ignore
+/composer.lock       export-ignore
+/playwright.config.* export-ignore
+/phpcs.xml           export-ignore
+/phpcs.xml.dist      export-ignore
+
+# Playground, tests, docs, source-only.
+# Use BOTH the bare /dir (drops the empty directory entry from the ZIP) and /dir/**
+# (export-ignores the files inside; a trailing-slash pattern like /docs/ does NOT).
+/tests               export-ignore
+/tests/**            export-ignore
+/e2e                 export-ignore
+/e2e/**              export-ignore
+/playground          export-ignore
+/playground/**       export-ignore
+/mu-plugins          export-ignore
+/mu-plugins/**       export-ignore
+/docs                export-ignore
+/docs/**             export-ignore
+/.github             export-ignore
+/.github/**          export-ignore
+
+# OS noise
+/.DS_Store           export-ignore
+
+# Line endings
+* text=auto eol=lf

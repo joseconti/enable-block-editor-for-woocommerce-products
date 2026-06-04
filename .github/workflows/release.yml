@@ -1,0 +1,36 @@
+name: Build and attach plugin ZIP
+
+# Publishes a correctly-named distribution ZIP on every version tag.
+# The ZIP unzips to a top-level "gutenberg-for-wc-products/" folder (the plugin slug),
+# never "repo-branch", and excludes dev files via .gitattributes export-ignore.
+#
+# Usage: tag a release and push it, e.g.
+#   git tag v0.3.0
+#   git push origin v0.3.0
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build distribution ZIP
+        run: |
+          git archive --format=zip \
+            --prefix=gutenberg-for-wc-products/ \
+            -o gutenberg-for-wc-products.zip \
+            "${GITHUB_REF_NAME}"
+
+      - name: Attach ZIP to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: gutenberg-for-wc-products.zip

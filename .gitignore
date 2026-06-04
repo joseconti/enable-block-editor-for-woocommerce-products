@@ -1,0 +1,34 @@
+# Dependencies
+/node_modules/
+/vendor/
+
+# Build / dist
+/build/
+/dist/
+*.zip
+
+# wp-env (playground) data
+/.wp-env.override.json
+/wp-env/
+.wp-env-home/
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
+/blob-report/
+/tests/e2e/.fixtures.json
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor
+/.idea/
+/.vscode/
+*.swp
+
+# Env
+.env
+.env.*

@@ -1,0 +1,20 @@
+{
+  "name": "gutenberg-for-wc-products",
+  "private": true,
+  "description": "Dev tooling (playground + E2E) for the Gutenberg For WC Products plugin. Not shipped.",
+  "license": "GPL-3.0-or-later",
+  "author": "José Conti",
+  "scripts": {
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "env:destroy": "wp-env destroy",
+    "seed": "wp-env run cli wp gfwcp seed",
+    "test:e2e": "playwright test",
+    "test:e2e:report": "playwright show-report",
+    "build": "rm -f gutenberg-for-wc-products.zip && git archive --format=zip --prefix=gutenberg-for-wc-products/ -o gutenberg-for-wc-products.zip HEAD"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@wordpress/env": "^10.10.0"
+  }
+}

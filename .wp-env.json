@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/wp-env.json",
+  "plugins": [
+    "https://downloads.wordpress.org/plugin/woocommerce.10.8.1.zip",
+    "."
+  ],
+  "mappings": {
+    "wp-content/mu-plugins": "./tests/mu-plugins"
+  },
+  "config": {
+    "WP_DEBUG": true,
+    "SCRIPT_DEBUG": true,
+    "WP_ENVIRONMENT_TYPE": "local"
+  }
+}
