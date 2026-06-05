@@ -37,6 +37,26 @@ define( 'EBEFWCP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EBEFWCP_URL', plugin_dir_url( __FILE__ ) );
 
 /**
+ * Load the plugin translations from /languages.
+ *
+ * Hooked on 'init' (not earlier) so translation loading happens at the right
+ * time on WordPress 6.7+, which warns about just-in-time loading triggered
+ * before 'init'.
+ *
+ * @since 1.0.0
+ *
+ * @return void
+ */
+function ebefwcp_load_textdomain() {
+	load_plugin_textdomain(
+		'enable-block-editor-for-wc-products',
+		false,
+		dirname( plugin_basename( EBEFWCP_FILE ) ) . '/languages'
+	);
+}
+add_action( 'init', 'ebefwcp_load_textdomain' );
+
+/**
  * Resolve the active strategy.
  *
  * - 'bridge'  (Strategy B, default): keep Gutenberg on ALL products and re-trigger
