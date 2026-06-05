@@ -6,8 +6,8 @@ const path = require( 'path' );
 const ADMIN_USER = 'admin';
 const ADMIN_PASS = 'password';
 
-const SKU_VARIABLE = 'GFWCP-VAR-001';
-const SKU_SIMPLE = 'GFWCP-SIMPLE-001';
+const SKU_VARIABLE = 'EBEFWCP-VAR-001';
+const SKU_SIMPLE = 'EBEFWCP-SIMPLE-001';
 
 /**
  * Read the product IDs resolved by global-setup.js.

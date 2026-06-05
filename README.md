@@ -1,4 +1,4 @@
-# Gutenberg For WC Products
+# Enable Block Editor for WooCommerce Products
 
 Enables the WordPress block editor (Gutenberg) for WooCommerce products and provides a
 generic, extensible **saver framework** so plugin data persists when you press "Update".
@@ -41,7 +41,7 @@ Validated against WordPress 7.0 and WooCommerce 10.8.1.
 
 ## Install
 
-Copy to `wp-content/plugins/gutenberg-for-wc-products/` and activate. WooCommerce must be
+Copy to `wp-content/plugins/enable-block-editor-for-woocommerce-products/` and activate. WooCommerce must be
 active. See [docs/usage.md](docs/usage.md).
 
 ## How it works
@@ -58,15 +58,15 @@ hand and adds no REST endpoints.
 
 - **Bridge (default):** Gutenberg on all products + the variation save bridge.
 - **Classic (fallback):** variable products edit in the classic editor; the bridge is not
-  loaded. Enable with `define( 'GFWCP_MODE', 'classic' );` or the `gfwcp_mode` filter.
+  loaded. Enable with `define( 'EBEFWCP_MODE', 'classic' );` or the `ebefwcp_mode` filter.
 
 ## Extending (for plugin developers)
 
-Register your own saver through the public API exposed on `window.gfwcp`:
+Register your own saver through the public API exposed on `window.ebefwcp`:
 
 ```js
 // Declarative: "when these rows are dirty, click this button" (idempotent).
-window.gfwcp.registerSaver( {
+window.ebefwcp.registerSaver( {
     id: 'my-plugin/my-panel',
     dirtySelector: '#my_panel .my-row.needs-update',
     buttonSelector: 'button.my-plugin-save'

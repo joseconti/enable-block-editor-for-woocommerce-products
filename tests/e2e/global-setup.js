@@ -27,8 +27,8 @@ function idBySku( sku ) {
  */
 module.exports = async () => {
 	const fixtures = {
-		variableId: idBySku( 'GFWCP-VAR-001' ),
-		simpleId: idBySku( 'GFWCP-SIMPLE-001' ),
+		variableId: idBySku( 'EBEFWCP-VAR-001' ),
+		simpleId: idBySku( 'EBEFWCP-SIMPLE-001' ),
 	};
 
 	if ( ! fixtures.variableId || ! fixtures.simpleId ) {

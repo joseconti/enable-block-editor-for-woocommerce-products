@@ -1,5 +1,5 @@
 /**
- * Gutenberg For WC Products — save bridge (generic saver framework).
+ * Enable Block Editor for WooCommerce Products — save bridge (generic saver framework).
  *
  * The block editor has no `form#post`, so save routines that other plugins bind to
  * the classic form submit (a private AJAX channel, like WooCommerce's
@@ -13,17 +13,17 @@
  * WooCommerce variations saver is just the reference adapter, registered through the
  * same public API any third party uses.
  *
- * Public API (available on `window.gfwcp` once this script has loaded):
+ * Public API (available on `window.ebefwcp` once this script has loaded):
  *
  *   // Declarative: "when these rows are dirty, click this button" (idempotent).
- *   window.gfwcp.registerSaver( {
+ *   window.ebefwcp.registerSaver( {
  *       id: 'my-plugin/my-panel',
  *       dirtySelector: '#my_panel .my-row.needs-update',
  *       buttonSelector: 'button.my-plugin-save'
  *   } );
  *
  *   // Full control (for AJAX that is not a simple button click).
- *   window.gfwcp.registerSaver( {
+ *   window.ebefwcp.registerSaver( {
  *       id: 'my-plugin/custom',
  *       run: function () {
  *           if ( ! jQuery( '#my_panel .dirty' ).length ) { return false; } // stay idempotent
@@ -32,16 +32,16 @@
  *       }
  *   } );
  *
- * Low-level escape hatch (function savers) via the `gfwcp.productSavers` JS filter:
+ * Low-level escape hatch (function savers) via the `ebefwcp.productSavers` JS filter:
  *
- *   wp.hooks.addFilter( 'gfwcp.productSavers', 'my-plugin/my-saver', function ( savers ) {
+ *   wp.hooks.addFilter( 'ebefwcp.productSavers', 'my-plugin/my-saver', function ( savers ) {
  *       savers.push( function () { return false; } );
  *       return savers;
  *   } );
  *
- * Set `window.GFWCP_DEBUG = true` to surface saver errors via console.warn.
+ * Set `window.EBEFWCP_DEBUG = true` to surface saver errors via console.warn.
  *
- * @package GutenbergForWCProducts
+ * @package EnableBlockEditorForWooCommerceProducts
  * @since   0.3.0
  */
 ( function ( wp, $ ) {
@@ -100,7 +100,7 @@
 		}
 
 		for ( var i = 0; i < registered.length; i++ ) {
-			if ( registered[ i ].gfwcpId === config.id ) {
+			if ( registered[ i ].ebefwcpId === config.id ) {
 				return false;
 			}
 		}
@@ -114,7 +114,7 @@
 			return false;
 		}
 
-		fn.gfwcpId = config.id;
+		fn.ebefwcpId = config.id;
 		registered.push( fn );
 		return true;
 	}
@@ -129,7 +129,7 @@
 		var savers = registered.slice();
 
 		if ( wp.hooks && typeof wp.hooks.applyFilters === 'function' ) {
-			savers = wp.hooks.applyFilters( 'gfwcp.productSavers', savers );
+			savers = wp.hooks.applyFilters( 'ebefwcp.productSavers', savers );
 		}
 
 		return Array.isArray( savers ) ? savers : [];
@@ -148,8 +148,8 @@
 			try {
 				saver();
 			} catch ( e ) {
-				if ( true === window.GFWCP_DEBUG && window.console && window.console.warn ) {
-					window.console.warn( 'gfwcp: a saver threw an error', e );
+				if ( true === window.EBEFWCP_DEBUG && window.console && window.console.warn ) {
+					window.console.warn( 'ebefwcp: a saver threw an error', e );
 				}
 			}
 		} );
@@ -164,9 +164,9 @@
 	} );
 
 	// Expose the public API.
-	window.gfwcp = window.gfwcp || {};
-	window.gfwcp.registerSaver = registerSaver;
-	window.gfwcp.getSavers = getSavers;
+	window.ebefwcp = window.ebefwcp || {};
+	window.ebefwcp.registerSaver = registerSaver;
+	window.ebefwcp.getSavers = getSavers;
 
 	// Detect the transition from "saving" to "saved", ignoring autosaves.
 	var wasSaving = false;

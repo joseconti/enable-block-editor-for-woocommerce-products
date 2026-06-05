@@ -55,12 +55,12 @@ test( 'third-party standard meta box field persists on Update (no saver needed)'
 	await login( page );
 	await gotoProductEditBySku( page, SKU_SIMPLE );
 
-	const noteInput = page.locator( '#gfwcp_demo_note' );
+	const noteInput = page.locator( '#ebefwcp_demo_note' );
 	await noteInput.scrollIntoViewIfNeeded();
 	await noteInput.fill( note );
 
 	await pressUpdate( page );
 
 	await gotoProductEditBySku( page, SKU_SIMPLE );
-	await expect( page.locator( '#gfwcp_demo_note' ) ).toHaveValue( note );
+	await expect( page.locator( '#ebefwcp_demo_note' ) ).toHaveValue( note );
 } );
