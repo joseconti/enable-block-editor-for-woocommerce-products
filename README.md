@@ -7,10 +7,19 @@ Its bundled reference adapter fixes WooCommerce variations: variation edits pers
 
 By José Conti — more plugins at **[plugins.joseconti.com](https://plugins.joseconti.com)**.
 
-This addresses the silent data loss in WooCommerce issue
-[#35242](https://github.com/woocommerce/woocommerce/issues/35242), which WooCommerce will
-not fix (it does not support the core block editor for products, and its own block product
-editor is retired in WooCommerce 11.0).
+**Why this plugin exists.** WooCommerce is not going to add block-editor support to the
+current product editor. Instead, it will eventually release a brand-new product editor
+(v3) — a completely fresh interface — but that work is only just starting and may take a
+long time to ship. Until that day comes, this plugin lets you edit your WooCommerce products
+with the block editor (Gutenberg) **today**. It is a temporary bridge, not a permanent
+replacement: when the new v3 product editor is finally released, you can simply deactivate
+this plugin.
+
+This also addresses the silent data loss in WooCommerce issue
+[#35242](https://github.com/woocommerce/woocommerce/issues/35242), which will not be fixed
+in the current editor: WooCommerce does not support the core block editor for products, so
+panels that save over their own AJAX channel can lose data on "Update". This plugin bridges
+that gap in the meantime.
 
 ## What actually breaks in Gutenberg (and what does not)
 
