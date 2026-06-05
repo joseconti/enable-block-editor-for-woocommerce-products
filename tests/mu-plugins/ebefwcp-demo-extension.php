@@ -14,7 +14,7 @@
  *
  *              NOT part of the distributed plugin (lives under tests/mu-plugins).
  *
- * @package EnableBlockEditorForWooCommerceProducts\Tests
+ * @package EnableBlockEditorForWCProducts\Tests
  */
 
 defined( 'ABSPATH' ) || exit;

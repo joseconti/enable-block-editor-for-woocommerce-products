@@ -1,4 +1,4 @@
-=== Enable Block Editor for WooCommerce Products ===
+=== Enable Block Editor for WC Products ===
 Contributors: j.conti
 Tags: woocommerce, gutenberg, block editor, products, variations
 Requires at least: 6.4
@@ -12,7 +12,7 @@ Enables the block editor (Gutenberg) for WooCommerce products and keeps variatio
 
 == Description ==
 
-Enable Block Editor for WooCommerce Products turns on the WordPress block editor (Gutenberg) for WooCommerce products and provides a generic, extensible **saver framework** so plugin data persists when you press "Update". The bundled reference adapter fixes WooCommerce variations: variation edits persist on "Update" without having to click the variations panel "Save changes" button.
+Enable Block Editor for WC Products turns on the WordPress block editor (Gutenberg) for WooCommerce products and provides a generic, extensible **saver framework** so plugin data persists when you press "Update". The bundled reference adapter fixes WooCommerce variations: variation edits persist on "Update" without having to click the variations panel "Save changes" button.
 
 **Why this plugin exists.** WooCommerce is not going to add block-editor support to the current product editor. Instead, it will eventually release a brand-new product editor (v3) — a completely fresh interface — but that work is only just starting and may take a long time to ship. Until that day comes, this plugin lets you edit your WooCommerce products with the block editor (Gutenberg) **today**. It is a temporary bridge, not a permanent replacement: when the new v3 product editor is finally released, you can simply deactivate this plugin.
 
@@ -46,9 +46,9 @@ Full JS and PHP extension points, plus an AJAX integration guide, are documented
 
 == Installation ==
 
-1. Upload the plugin to `wp-content/plugins/enable-block-editor-for-woocommerce-products/`, or install it through the Plugins screen in WordPress.
+1. Upload the plugin to `wp-content/plugins/enable-block-editor-for-wc-products/`, or install it through the Plugins screen in WordPress.
 2. Ensure WooCommerce is installed and active (required). If it is not, an admin notice appears and the plugin stays inactive in effect.
-3. Activate "Enable Block Editor for WooCommerce Products" through the Plugins screen.
+3. Activate "Enable Block Editor for WC Products" through the Plugins screen.
 
 Product edit screens then load in the block editor, and pressing "Update" persists variation edits — no need to click the variations panel "Save changes" button.
 

@@ -1,5 +1,5 @@
 /**
- * Enable Block Editor for WooCommerce Products — save bridge (generic saver framework).
+ * Enable Block Editor for WC Products — save bridge (generic saver framework).
  *
  * The block editor has no `form#post`, so save routines that other plugins bind to
  * the classic form submit (a private AJAX channel, like WooCommerce's
@@ -41,7 +41,7 @@
  *
  * Set `window.EBEFWCP_DEBUG = true` to surface saver errors via console.warn.
  *
- * @package EnableBlockEditorForWooCommerceProducts
+ * @package EnableBlockEditorForWCProducts
  * @since   0.3.0
  */
 ( function ( wp, $ ) {

@@ -1,4 +1,4 @@
-# Enable Block Editor for WooCommerce Products
+# Enable Block Editor for WC Products
 
 Enables the WordPress block editor (Gutenberg) for WooCommerce products and provides a
 generic, extensible **saver framework** so plugin data persists when you press "Update".
@@ -50,7 +50,7 @@ Validated against WordPress 7.0 and WooCommerce 10.8.1.
 
 ## Install
 
-Copy to `wp-content/plugins/enable-block-editor-for-woocommerce-products/` and activate. WooCommerce must be
+Copy to `wp-content/plugins/enable-block-editor-for-wc-products/` and activate. WooCommerce must be
 active. See [docs/usage.md](docs/usage.md).
 
 ## How it works

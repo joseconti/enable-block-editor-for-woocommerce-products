@@ -1,7 +1,7 @@
 {
-  "name": "enable-block-editor-for-woocommerce-products",
+  "name": "enable-block-editor-for-wc-products",
   "private": true,
-  "description": "Dev tooling (playground + E2E) for the Enable Block Editor for WooCommerce Products plugin. Not shipped.",
+  "description": "Dev tooling (playground + E2E) for the Enable Block Editor for WC Products plugin. Not shipped.",
   "license": "GPL-3.0-or-later",
   "author": "José Conti",
   "scripts": {
@@ -11,7 +11,7 @@
     "seed": "wp-env run cli wp ebefwcp seed",
     "test:e2e": "playwright test",
     "test:e2e:report": "playwright show-report",
-    "build": "rm -f enable-block-editor-for-woocommerce-products.zip && git archive --format=zip --prefix=enable-block-editor-for-woocommerce-products/ -o enable-block-editor-for-woocommerce-products.zip HEAD"
+    "build": "rm -f enable-block-editor-for-wc-products.zip && git archive --format=zip --prefix=enable-block-editor-for-wc-products/ -o enable-block-editor-for-wc-products.zip HEAD"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",

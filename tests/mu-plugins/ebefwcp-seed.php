@@ -7,7 +7,7 @@
  * Provides a WP-CLI command:  wp ebefwcp seed
  * Run it through wp-env with:  npm run seed
  *
- * @package EnableBlockEditorForWooCommerceProducts\Tests
+ * @package EnableBlockEditorForWCProducts\Tests
  */
 
 defined( 'ABSPATH' ) || exit;

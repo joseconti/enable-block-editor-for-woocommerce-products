@@ -12,7 +12,7 @@
  *   wp option update ebefwcp_e2e_disable_bridge 1   # red baseline (bridge OFF)
  *   wp option delete ebefwcp_e2e_disable_bridge     # green (bridge ON)
  *
- * @package EnableBlockEditorForWooCommerceProducts\Tests
+ * @package EnableBlockEditorForWCProducts\Tests
  */
 
 defined( 'ABSPATH' ) || exit;

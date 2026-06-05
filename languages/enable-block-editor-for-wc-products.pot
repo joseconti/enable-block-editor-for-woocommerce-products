@@ -2,8 +2,8 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Enable Block Editor for WooCommerce Products 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/enable-block-editor-for-woocommerce-products\n"
+"Project-Id-Version: Enable Block Editor for WC Products 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/enable-block-editor-for-wc-products\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -12,50 +12,50 @@ msgstr ""
 "POT-Creation-Date: 2026-06-04T16:27:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: enable-block-editor-for-woocommerce-products\n"
+"X-Domain: enable-block-editor-for-wc-products\n"
 
 #. Plugin Name of the plugin
-#: enable-block-editor-for-woocommerce-products.php
-msgid "Enable Block Editor for WooCommerce Products"
+#: enable-block-editor-for-wc-products.php
+msgid "Enable Block Editor for WC Products"
 msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: enable-block-editor-for-woocommerce-products.php
+#: enable-block-editor-for-wc-products.php
 msgid "https://www.joseconti.com/"
 msgstr ""
 
 #. Description of the plugin
-#: enable-block-editor-for-woocommerce-products.php
+#: enable-block-editor-for-wc-products.php
 msgid "Enables the block editor (Gutenberg) for WooCommerce products and bridges the native variation save so variations persist when pressing \"Update\", without clicking the variations panel \"Save changes\" button. Ships an extensible saver framework so other plugins can hook their own save routines."
 msgstr ""
 
 #. Author of the plugin
-#: enable-block-editor-for-woocommerce-products.php
+#: enable-block-editor-for-wc-products.php
 msgid "José Conti"
 msgstr ""
 
-#: enable-block-editor-for-woocommerce-products.php:247
-msgid "Enable Block Editor for WooCommerce Products requires WooCommerce to be installed and active."
+#: enable-block-editor-for-wc-products.php:247
+msgid "Enable Block Editor for WC Products requires WooCommerce to be installed and active."
 msgstr ""
 
 #. Meta box title on the product edit screen.
-#: enable-block-editor-for-woocommerce-products.php
+#: enable-block-editor-for-wc-products.php
 msgid "Editor"
 msgstr ""
 
-#: enable-block-editor-for-woocommerce-products.php
+#: enable-block-editor-for-wc-products.php
 msgid "You are editing this product in the classic editor (temporary). Save your changes, then switch back to the block editor."
 msgstr ""
 
-#: enable-block-editor-for-woocommerce-products.php
+#: enable-block-editor-for-wc-products.php
 msgid "Switch to block editor"
 msgstr ""
 
-#: enable-block-editor-for-woocommerce-products.php
+#: enable-block-editor-for-wc-products.php
 msgid "Need to edit a panel that saves over its own AJAX and has not been adapted to the block editor? Open this product in the classic editor, save, and come back — nothing is stored."
 msgstr ""
 
-#: enable-block-editor-for-woocommerce-products.php
+#: enable-block-editor-for-wc-products.php
 msgid "Edit in classic editor"
 msgstr ""

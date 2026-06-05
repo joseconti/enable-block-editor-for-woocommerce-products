@@ -2,7 +2,7 @@
 const { defineConfig } = require( '@playwright/test' );
 
 /**
- * Playwright config for the Enable Block Editor for WooCommerce Products E2E suite.
+ * Playwright config for the Enable Block Editor for WC Products E2E suite.
  *
  * Targets the wp-env playground (http://localhost:8888). Single worker because all
  * tests share one WordPress instance and the seeded fixtures.

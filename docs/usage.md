@@ -2,9 +2,9 @@
 
 ## Install
 
-1. Copy the plugin folder to `wp-content/plugins/enable-block-editor-for-woocommerce-products/` (or install the distribution ZIP).
+1. Copy the plugin folder to `wp-content/plugins/enable-block-editor-for-wc-products/` (or install the distribution ZIP).
 2. Ensure WooCommerce is active (required). If it is not, an admin notice appears and the plugin stays inactive in effect.
-3. Activate "Enable Block Editor for WooCommerce Products".
+3. Activate "Enable Block Editor for WC Products".
 
 That is all. Product edit screens now load in the block editor, and pressing "Update" persists variation edits — no need to click the variations panel "Save changes" button.
 

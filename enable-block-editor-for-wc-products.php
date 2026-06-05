@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Enable Block Editor for WooCommerce Products
+ * Plugin Name:       Enable Block Editor for WC Products
  * Plugin URI:        https://plugins.joseconti.com/
  * Description:       Enables the block editor (Gutenberg) for WooCommerce products and bridges the native variation save so variations persist when pressing "Update", without clicking the variations panel "Save changes" button. Ships an extensible saver framework so other plugins can hook their own save routines.
  * Version:           1.0.0
@@ -13,12 +13,12 @@
  * Author URI:        https://www.joseconti.com/
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       enable-block-editor-for-woocommerce-products
+ * Text Domain:       enable-block-editor-for-wc-products
  * Domain Path:       /languages
  *
- * @package EnableBlockEditorForWooCommerceProducts
+ * @package EnableBlockEditorForWCProducts
  *
- * Enable Block Editor for WooCommerce Products is free software: you can redistribute it and/or
+ * Enable Block Editor for WC Products is free software: you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or (at your
  * option) any later version.
@@ -237,7 +237,7 @@ function ebefwcp_register_editor_switch_meta_box( $post_type, $post ) {
 
 	add_meta_box(
 		'ebefwcp_editor_switch',
-		__( 'Editor', 'enable-block-editor-for-woocommerce-products' ),
+		__( 'Editor', 'enable-block-editor-for-wc-products' ),
 		'ebefwcp_render_editor_switch_meta_box',
 		$post_type,
 		'side',
@@ -262,8 +262,8 @@ function ebefwcp_render_editor_switch_meta_box( $post ) {
 	if ( ebefwcp_classic_requested( $post->ID ) ) {
 		$back_url = remove_query_arg( array( 'ebefwcp_classic', 'ebefwcp_classic_nonce' ), $edit_url );
 
-		echo '<p>' . esc_html__( 'You are editing this product in the classic editor (temporary). Save your changes, then switch back to the block editor.', 'enable-block-editor-for-woocommerce-products' ) . '</p>';
-		echo '<p><a href="' . esc_url( $back_url ) . '" class="button">' . esc_html__( 'Switch to block editor', 'enable-block-editor-for-woocommerce-products' ) . '</a></p>';
+		echo '<p>' . esc_html__( 'You are editing this product in the classic editor (temporary). Save your changes, then switch back to the block editor.', 'enable-block-editor-for-wc-products' ) . '</p>';
+		echo '<p><a href="' . esc_url( $back_url ) . '" class="button">' . esc_html__( 'Switch to block editor', 'enable-block-editor-for-wc-products' ) . '</a></p>';
 
 		return;
 	}
@@ -274,8 +274,8 @@ function ebefwcp_render_editor_switch_meta_box( $post ) {
 		'ebefwcp_classic_nonce'
 	);
 
-	echo '<p>' . esc_html__( 'Need to edit a panel that saves over its own AJAX and has not been adapted to the block editor? Open this product in the classic editor, save, and come back — nothing is stored.', 'enable-block-editor-for-woocommerce-products' ) . '</p>';
-	echo '<p><a href="' . esc_url( $classic_url ) . '" class="button">' . esc_html__( 'Edit in classic editor', 'enable-block-editor-for-woocommerce-products' ) . '</a></p>';
+	echo '<p>' . esc_html__( 'Need to edit a panel that saves over its own AJAX and has not been adapted to the block editor? Open this product in the classic editor, save, and come back — nothing is stored.', 'enable-block-editor-for-wc-products' ) . '</p>';
+	echo '<p><a href="' . esc_url( $classic_url ) . '" class="button">' . esc_html__( 'Edit in classic editor', 'enable-block-editor-for-wc-products' ) . '</a></p>';
 }
 
 /**
@@ -369,6 +369,6 @@ function ebefwcp_woocommerce_missing_notice() {
 	}
 
 	echo '<div class="notice notice-warning"><p>';
-	echo esc_html__( 'Enable Block Editor for WooCommerce Products requires WooCommerce to be installed and active.', 'enable-block-editor-for-woocommerce-products' );
+	echo esc_html__( 'Enable Block Editor for WC Products requires WooCommerce to be installed and active.', 'enable-block-editor-for-wc-products' );
 	echo '</p></div>';
 }
