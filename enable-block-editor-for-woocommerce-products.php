@@ -3,7 +3,7 @@
  * Plugin Name:       Enable Block Editor for WooCommerce Products
  * Plugin URI:        https://plugins.joseconti.com/
  * Description:       Enables the block editor (Gutenberg) for WooCommerce products and bridges the native variation save so variations persist when pressing "Update", without clicking the variations panel "Save changes" button. Ships an extensible saver framework so other plugins can hook their own save routines.
- * Version:           0.3.0
+ * Version:           1.0.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -31,7 +31,7 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
-define( 'EBEFWCP_VERSION', '0.3.0' );
+define( 'EBEFWCP_VERSION', '1.0.0' );
 define( 'EBEFWCP_FILE', __FILE__ );
 define( 'EBEFWCP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EBEFWCP_URL', plugin_dir_url( __FILE__ ) );

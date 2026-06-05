@@ -5,8 +5,8 @@ name: Build and attach plugin ZIP
 # never "repo-branch", and excludes dev files via .gitattributes export-ignore.
 #
 # Usage: tag a release and push it, e.g.
-#   git tag v0.3.0
-#   git push origin v0.3.0
+#   git tag v1.0.0
+#   git push origin v1.0.0
 
 on:
   push:
