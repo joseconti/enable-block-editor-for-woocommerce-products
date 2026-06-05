@@ -74,27 +74,27 @@ add_action( 'wp_ajax_myplugin_save', function () {
 } );
 
 // 3) Enqueue your client logic after the save-bridge, using the documented action so that
-//    window.gfwcp already exists. gfwcp_after_enqueue only fires on product block-editor
+//    window.ebefwcp already exists. ebefwcp_after_enqueue only fires on product block-editor
 //    screens under the default bridge mode.
-add_action( 'gfwcp_after_enqueue', function ( $screen ) {
+add_action( 'ebefwcp_after_enqueue', function ( $screen ) {
     if ( ! $screen || 'product' !== $screen->post_type ) {
         return;
     }
 
     wp_add_inline_script(
-        'gfwcp-save-bridge',
+        'ebefwcp-save-bridge',
         'window.myPluginData = ' . wp_json_encode(
             array( 'nonce' => wp_create_nonce( 'myplugin_ajax' ) )
         ) . ';',
         'after'
     );
-    wp_add_inline_script( 'gfwcp-save-bridge', myplugin_inline_js(), 'after' );
+    wp_add_inline_script( 'ebefwcp-save-bridge', myplugin_inline_js(), 'after' );
 } );
 
 function myplugin_inline_js() {
     return <<<'JS'
 ( function ( wp, $ ) {
-    if ( ! window.gfwcp || ! wp || ! wp.data || ! $ ) {
+    if ( ! window.ebefwcp || ! wp || ! wp.data || ! $ ) {
         return;
     }
     var data = window.myPluginData || {};
@@ -118,7 +118,7 @@ function myplugin_inline_js() {
     } );
 
     // 3) Register the saver: when dirty, the bridge clicks your button on "Update".
-    window.gfwcp.registerSaver( {
+    window.ebefwcp.registerSaver( {
         id: 'my-plugin/panel',
         dirtySelector: '#myplugin_panel .myplugin-row.myplugin-needs-update',
         buttonSelector: '#myplugin_panel button.myplugin-save'
@@ -133,18 +133,18 @@ which clicks your button, which fires your existing AJAX save.
 
 ## If you ship a separate JS file instead of inline
 
-Enqueue it with `gfwcp-save-bridge` (and `jquery` if you use it) as a dependency so
-`window.gfwcp` is defined before your code runs:
+Enqueue it with `ebefwcp-save-bridge` (and `jquery` if you use it) as a dependency so
+`window.ebefwcp` is defined before your code runs:
 
 ```php
-add_action( 'gfwcp_after_enqueue', function ( $screen ) {
+add_action( 'ebefwcp_after_enqueue', function ( $screen ) {
     if ( ! $screen || 'product' !== $screen->post_type ) {
         return;
     }
     wp_enqueue_script(
         'my-plugin-saver',
         plugins_url( 'js/saver.js', __FILE__ ),
-        array( 'gfwcp-save-bridge', 'wp-data', 'jquery' ),
+        array( 'ebefwcp-save-bridge', 'wp-data', 'jquery' ),
         '1.0.0',
         true
     );
@@ -161,7 +161,7 @@ add_action( 'gfwcp_after_enqueue', function ( $screen ) {
 - **Security on the AJAX handler:** verify the nonce, check `current_user_can()`, sanitize all
   input, and escape any output. Never put secrets in JS.
 - **Unique `id`:** `registerSaver` ignores a duplicate id, so namespace it (`my-plugin/...`).
-- **Errors:** a throwing saver is caught and does not stop others. Set `window.GFWCP_DEBUG =
+- **Errors:** a throwing saver is caught and does not stop others. Set `window.EBEFWCP_DEBUG =
   true` while developing to see those errors in the console.
 
 ## How to verify it works

@@ -1,7 +1,7 @@
 name: Build and attach plugin ZIP
 
 # Publishes a correctly-named distribution ZIP on every version tag.
-# The ZIP unzips to a top-level "gutenberg-for-wc-products/" folder (the plugin slug),
+# The ZIP unzips to a top-level "enable-block-editor-for-woocommerce-products/" folder (the plugin slug),
 # never "repo-branch", and excludes dev files via .gitattributes export-ignore.
 #
 # Usage: tag a release and push it, e.g.
@@ -26,11 +26,11 @@ jobs:
       - name: Build distribution ZIP
         run: |
           git archive --format=zip \
-            --prefix=gutenberg-for-wc-products/ \
-            -o gutenberg-for-wc-products.zip \
+            --prefix=enable-block-editor-for-woocommerce-products/ \
+            -o enable-block-editor-for-woocommerce-products.zip \
             "${GITHUB_REF_NAME}"
 
       - name: Attach ZIP to the GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: gutenberg-for-wc-products.zip
+          files: enable-block-editor-for-woocommerce-products.zip

@@ -1,13 +1,13 @@
 <?php
 /**
- * Plugin Name: GFWCP Seed (test only)
+ * Plugin Name: EBEFWCP Seed (test only)
  * Description: Creates deterministic WooCommerce fixtures for the Phase 5 playground.
  *              NOT part of the distributed plugin (lives under tests/mu-plugins).
  *
- * Provides a WP-CLI command:  wp gfwcp seed
+ * Provides a WP-CLI command:  wp ebefwcp seed
  * Run it through wp-env with:  npm run seed
  *
- * @package GutenbergForWCProducts\Tests
+ * @package EnableBlockEditorForWooCommerceProducts\Tests
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -21,8 +21,8 @@ if ( ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
  *
  * @return int Product ID.
  */
-function gfwcp_seed_create_variable_product() {
-	$sku = 'GFWCP-VAR-001';
+function ebefwcp_seed_create_variable_product() {
+	$sku = 'EBEFWCP-VAR-001';
 
 	$existing = wc_get_product_id_by_sku( $sku );
 	if ( $existing ) {
@@ -30,7 +30,7 @@ function gfwcp_seed_create_variable_product() {
 	}
 
 	$product = new WC_Product_Variable();
-	$product->set_name( 'GFWCP Variable Tee' );
+	$product->set_name( 'EBEFWCP Variable Tee' );
 	$product->set_sku( $sku );
 	$product->set_status( 'publish' );
 	$product->set_catalog_visibility( 'visible' );
@@ -69,8 +69,8 @@ function gfwcp_seed_create_variable_product() {
  *
  * @return int Product ID.
  */
-function gfwcp_seed_create_simple_product() {
-	$sku = 'GFWCP-SIMPLE-001';
+function ebefwcp_seed_create_simple_product() {
+	$sku = 'EBEFWCP-SIMPLE-001';
 
 	$existing = wc_get_product_id_by_sku( $sku );
 	if ( $existing ) {
@@ -78,7 +78,7 @@ function gfwcp_seed_create_simple_product() {
 	}
 
 	$product = new WC_Product_Simple();
-	$product->set_name( 'GFWCP Simple Mug' );
+	$product->set_name( 'EBEFWCP Simple Mug' );
 	$product->set_sku( $sku );
 	$product->set_regular_price( '15.00' );
 	$product->set_manage_stock( true );
@@ -90,14 +90,14 @@ function gfwcp_seed_create_simple_product() {
 }
 
 WP_CLI::add_command(
-	'gfwcp seed',
+	'ebefwcp seed',
 	function () {
 		if ( ! function_exists( 'wc_get_product_id_by_sku' ) ) {
 			WP_CLI::error( 'WooCommerce is not active; cannot seed fixtures.' );
 		}
 
-		$variable_id = gfwcp_seed_create_variable_product();
-		$simple_id   = gfwcp_seed_create_simple_product();
+		$variable_id = ebefwcp_seed_create_variable_product();
+		$simple_id   = ebefwcp_seed_create_simple_product();
 
 		WP_CLI::success(
 			sprintf(

@@ -9,21 +9,21 @@ const {
 
 /**
  * Extensibility (BUILD-SPEC §7): a saver registered through the low-level
- * `gfwcp.productSavers` JS filter is invoked on the Gutenberg save cycle.
+ * `ebefwcp.productSavers` JS filter is invoked on the Gutenberg save cycle.
  */
-test( 'a saver added via the gfwcp.productSavers filter is invoked on Update', async ( { page } ) => {
+test( 'a saver added via the ebefwcp.productSavers filter is invoked on Update', async ( { page } ) => {
 	await login( page );
 	await gotoProductEditBySku( page, SKU_SIMPLE );
 
 	// Register a dummy saver that flips a window flag when run.
 	await page.evaluate( () => {
-		window.__gfwcpDummyRan = false;
+		window.__ebefwcpDummyRan = false;
 		window.wp.hooks.addFilter(
-			'gfwcp.productSavers',
-			'gfwcp-tests/dummy',
+			'ebefwcp.productSavers',
+			'ebefwcp-tests/dummy',
 			function ( savers ) {
 				savers.push( function () {
-					window.__gfwcpDummyRan = true;
+					window.__ebefwcpDummyRan = true;
 					return true;
 				} );
 				return savers;
@@ -33,5 +33,5 @@ test( 'a saver added via the gfwcp.productSavers filter is invoked on Update', a
 
 	await pressUpdate( page );
 
-	await expect.poll( () => page.evaluate( () => window.__gfwcpDummyRan === true ) ).toBe( true );
+	await expect.poll( () => page.evaluate( () => window.__ebefwcpDummyRan === true ) ).toBe( true );
 } );

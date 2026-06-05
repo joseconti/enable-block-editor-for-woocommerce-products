@@ -2,11 +2,17 @@
 
 ## Install
 
-1. Copy the plugin folder to `wp-content/plugins/gutenberg-for-wc-products/` (or install the distribution ZIP).
+1. Copy the plugin folder to `wp-content/plugins/enable-block-editor-for-woocommerce-products/` (or install the distribution ZIP).
 2. Ensure WooCommerce is active (required). If it is not, an admin notice appears and the plugin stays inactive in effect.
-3. Activate "Gutenberg For WC Products".
+3. Activate "Enable Block Editor for WooCommerce Products".
 
 That is all. Product edit screens now load in the block editor, and pressing "Update" persists variation edits — no need to click the variations panel "Save changes" button.
+
+## Temporary per-product escape hatch
+
+Each product edit screen shows an **Editor** box with an **"Edit in classic editor"** button. Use it when a third-party panel saves over its own AJAX channel and has **not** been adapted (no saver registered): click it to reopen that product in the classic editor, edit, and save with the panel working as usual. After saving, the product returns to the block editor automatically.
+
+The switch is **temporary and stores nothing** — it lives only in the URL (a `ebefwcp_classic` flag guarded by a nonce). While in the classic editor a **"Switch to block editor"** button is available too. This works in both strategies.
 
 ## Choosing the strategy
 
@@ -16,20 +22,20 @@ To use **Strategy A (classic fallback)** — variable products edit in the class
 
 ```php
 // wp-config.php
-define( 'GFWCP_MODE', 'classic' );
+define( 'EBEFWCP_MODE', 'classic' );
 ```
 
 or
 
 ```php
 // functions.php
-add_filter( 'gfwcp_mode', fn() => 'classic' );
+add_filter( 'ebefwcp_mode', fn() => 'classic' );
 ```
 
 ## Extending to other post types
 
 ```php
-add_filter( 'gfwcp_post_types', function ( $types ) {
+add_filter( 'ebefwcp_post_types', function ( $types ) {
     $types[] = 'my_custom_product';
     return $types;
 } );
@@ -37,10 +43,10 @@ add_filter( 'gfwcp_post_types', function ( $types ) {
 
 ## Adding a saver from another plugin
 
-Register your save routine on `window.gfwcp`:
+Register your save routine on `window.ebefwcp`:
 
 ```js
-window.gfwcp.registerSaver( {
+window.ebefwcp.registerSaver( {
     id: 'my-plugin/my-panel',
     dirtySelector: '#my_panel .my-row.needs-update',
     buttonSelector: 'button.my-plugin-save'

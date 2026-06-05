@@ -1,13 +1,13 @@
 <?php
 /**
- * Uninstall routine for Gutenberg For WC Products.
+ * Uninstall routine for Enable Block Editor for WooCommerce Products.
  *
  * The plugin stores no options, no custom tables and no post meta of its own:
  * it only re-triggers WooCommerce's native save. There is therefore nothing to
  * remove on uninstall. This file exists so the uninstall surface is explicit and
  * future settings (if ever added) have a home.
  *
- * @package GutenbergForWCProducts
+ * @package EnableBlockEditorForWooCommerceProducts
  */
 
 // Exit if not called by WordPress during uninstall.
