@@ -8,7 +8,7 @@
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
  * WC requires at least: 7.0
- * WC tested up to:   10.8
+ * WC tested up to:   11
  * Author:            José Conti
  * Author URI:        https://www.joseconti.com/
  * License:           GPL-3.0-or-later
